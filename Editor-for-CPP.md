@@ -18,7 +18,7 @@ Descargar el archivo [w64devkit-i686-1.22.0.zip](https://github.com/skeeto/w64de
 2. Descomprimir el archivo.
 3. Copiar el `path`
 4. Agregar a variables de entorno.
-5. Abrir termianl.
+5. Abrir terminal.
 6. Escribir en terminal.
 
 ```shell
