@@ -14,7 +14,7 @@
 
 Download file [w64devkit-i686-1.22.0.zip](https://github.com/skeeto/w64devkit/releases/download/v1.22.0/w64devkit-i686-1.22.0.zip)
 
-1. Copy and paste in the `disc C`
+1. Copy file and paste file in the `disc C`
 2. Decompress the file.
 3. Copy of the `path`
 4. Add a variable's the `system path`
