@@ -21,9 +21,9 @@ string v = "\v";  // Tabulador Vertical
 
 ## Funciones
 
-### `mostrar`
+### `mostrar()`
 
-La función `mostrar` no retorna algún valor. Su función es recorre con un `for` el `vector<libro> libros`. Al recorrer, muestre los datos de los libros.
+La función `mostrar()` no retorna algún valor. Su función es recorre con un `for` el `vector<libro> libros`. Al recorrer, muestre los datos de los libros.
 ```cpp
 void mostrar(const vector<Libro>& libros) {
     for (int i = 0; i < libros.size(); i++) {
@@ -33,8 +33,8 @@ void mostrar(const vector<Libro>& libros) {
 }
 ```
 
-### `ingresarLibros`
-La función `ingresarLibors` no retorna datos, es el formulario para ingresar los libros al Sistema de Gestión de Biblioteca. Al principio, pregunta por el número de libros a ingresar. Con un `for` recorremos el formulario. Obtenemos los datos con `getline(cin, libro.titulo)` para ingresar la información que se requiere. Con `push_back();` enviamos los datos al `vector<Libro> libros`.
+### `ingresarLibros()`
+La función `ingresarLibros()` no retorna datos, es el formulario para ingresar los libros al Sistema de Gestión de Biblioteca. Al principio, pregunta por el número de libros a ingresar. Con un `for` recorremos el formulario. Obtenemos los datos con `getline(cin, libro.titulo)` para ingresar la información que se requiere. Con `push_back();` enviamos los datos al `vector<Libro> libros`.
 
 ```cpp
   void ingresarLibros(vector<Libro>& libros) {
@@ -62,7 +62,7 @@ La función `ingresarLibors` no retorna datos, es el formulario para ingresar lo
 }
 ```
 
-### `buscarLibro` 
+### `buscarLibro()` 
 
 La función `buscarLibro()` se encarga de buscar los libros por `titulo` y `genero`. Cuenta con un validador, cuando se ingresa por teclado un dato diferente nuestra el mensaje `Opcion no valida`. Además, cuenta con un formulario de retorno, continuar con la búsqueda `si/no`. Según, la opción que seleccionada se ejecutara.
 
@@ -120,7 +120,6 @@ for (int i = 0; i < libros.size(); i++) {
 
 #### 2. Iteración con Rango Basado en For
 ```cpp
-Copy code
 for (const auto& libro : libros) {
     cout << libro.titulo << endl;
 }
@@ -141,8 +140,213 @@ for (const auto& libro : libros) {
 - **Automática:** El tipo de elemento se deduce automáticamente con auto.
 - **Const-correctness:** Usar `const auto&` asegura que los elementos no se modificarán dentro del bucle.
 
-###### ¿Cuál es recomendable y por qué?
+#### ¿Cuál es recomendable y por qué?
 
 **Iteración con Rango Basado en `For`** es más recomendable en la mayoría de los casos debido a su simplicidad y seguridad. Es especialmente útil cuando solo necesitas leer o procesar cada elemento del contenedor sin modificarlo.
 
 **Iteración Tradicional con Índices** es útil cuando necesitas el índice por alguna razón, como acceder a elementos en posiciones específicas o realizar operaciones adicionales con el índice.
+
+### `buscarLibro()`
+
+La función `buscarLibro()`, recorre el `vector<Libro> libros>` en busca de un libro. Para buscar libro, se cuenta con dos opciones: `titulo/genero`. Al ingresar una de las opciones. Al ingresar nombre, busca el libro por su nombre (Escribir el nombre como se ingreso, mayúsculas y minúsculas). Si, es por genero, ingresas el genero del libro. No se ingresa una opción de titulo o genero, nuestra en pantalla `opcion no valida` 
+
+```cpp
+void buscarLibro(const vector<Libro>& libros) {
+    string buscar, op_buscar;
+    cout << "Buscar libro: " << endl;
+    while (true) {
+        cout << endl << h << "¿Buscar por titulo o por genero? (titulo | genero): " << endl;
+        cout << h; cin >> op_buscar;
+        cin.ignore();
+        if (op_buscar == "titulo") {
+            cout << h << "Ingrese el titulo del libro: ";
+            cout << h; getline(cin, buscar);
+            for (const auto& libro : libros) {
+                if (libro.titulo == buscar) {
+                    cout << h << libro.titulo << h << libro.autor << h << libro.genero << h << libro.anio_publicacion << h << libro.estatus << endl;
+                }
+            }
+        }
+        else {
+            cout << h << "Opcion no valida." << endl;
+        }
+        
+		if (op_buscar == "genero") {
+            cout << h << "Ingrese el genero del libro: ";
+            cout << h; getline(cin, buscar);
+            for (const auto& libro : libros) {
+                if (libro.genero == buscar) {
+                    cout << h << libro.titulo << h << libro.autor << h << libro.genero << h << libro.anio_publicacion << h << libro.estatus << endl;
+                }
+            }
+        } else {
+            cout << h << "Opcion no valida." << endl;
+        }
+        cout << endl << "¿Deseas realizar otra busqueda? (si/no): ";
+        string respuesta;
+        cout << h; cin >> respuesta;
+        cin.ignore();
+        if (respuesta != "si") {
+            break;
+        }
+    }
+    pausa();
+}
+```
+
+### `actualizarInformacion()` 
+
+La función `actualizarInformacion()` recorre el vector `vector<Libro> libros`. Actualizar información de un libro, los campos actualizables son `titulo` y `estatus` que puede ser actualizado de `Disponible` a `No disponible`. Con un `if` validamos que actualizar, la opción es correcta nos permite realizar el cambio. El dato ingresado es erróneo, nuestra el mensaje `Libro no econtrado`. Según, la opción ingresado, validamos si existe o no con una variable `bool encontrado`. Con `for` recorremos el `vector` `for (auto& libro : libros)` y con `if` busca el libro, si el libro se encuentra, nos muestra en pantalla; mensaje de actualizar `titulo` o `estatus`. Ingresamos los cambios, se guardan los cambios en memoria. Además, cuenta con la opción de continuar `si/no`. `si`, vuelve al proceso inicial, `no` cierra y retorna al menú principal.
+
+```cpp
+void actualizarInformacion(vector<Libro>& libros) {
+    string buscar, op_buscar, nuevo_titulo, nuevo_estatus;
+    cout << h << "Actualizar informacion: " << endl;
+    while (true) {
+        cout << h << "¿Actualizar informacion del libro por titulo o estatus? (Escribe: titulo o estatus): ";
+        cin >> op_buscar;
+        cin.ignore();
+
+        if (op_buscar == "titulo") {
+            cout << h << "Introduce el titulo del libro que deseas buscar: ";
+            cout << h; getline(cin, buscar);
+            bool encontrado = false;
+            for (auto& libro : libros) {
+                if (libro.titulo == buscar) {
+                    cout << h << "Libro encontrado: " << endl;
+                    cout << h << "Titulo: " << libro.titulo << ", Autor: " << libro.autor << ", Genero: " << libro.genero << ", Año: " << libro.anio_publicacion << ", Estatus: " << libro.estatus << endl;
+                    cout << h << "Introduce el nuevo titulo: ";
+                    cout << h; getline(cin, nuevo_titulo);
+                    libro.titulo = nuevo_titulo;
+                    encontrado = true;
+                    break;
+                }
+            }
+            if (!encontrado) {
+                cout << h << "Libro no encontrado." << endl;
+            }
+        } else if (op_buscar == "estatus") {
+            cout << h << "Introduce el genero del libro que deseas buscar: ";
+            cout << h; getline(cin, buscar);
+            bool encontrado = false;
+            for (auto& libro : libros) {
+                if (libro.titulo == buscar) {
+                    cout << h << "Libro encontrado: " << endl;
+                    cout << h << "Titulo: " << libro.titulo << h<<", Autor: " << libro.autor << h << ", Genero: " << libro.genero 
+					<< h << ", Año: " << libro.anio_publicacion << h << ", Estatus: " << libro.estatus << endl;
+                    cout << h << "Introduce el nuevo estatus: ";
+                    cout << h; getline(cin, nuevo_estatus);
+                    libro.estatus = nuevo_estatus;
+                    encontrado = true;
+                    break;
+                }
+            }
+            if (!encontrado) {
+                cout << h << "Libro no encontrado." << endl;
+            }
+        } else {
+            cout << h << "Opcion no valida." << endl;
+        }
+        cout << "¿Deseas actualizar otro libro? (si/no): ";
+        string respuesta;
+        cout << h; cin >> respuesta;
+        cin.ignore();
+        if (respuesta != "si") {
+            break;
+        }
+    }
+    pausa();
+}
+``` 
+
+### `descripcion()`
+
+La función `descripcion()` muestra en pantalla información sobre el programa y su versión, desarrolladores y entre otros.
+
+```cpp
+void descripcion() {
+    cout << h << "Descripcion: " << endl;
+    cout << h << "\tVersion V0.01\n\n\tSistema de Gestion de libros de la Biblioteca de la UVG.\n\n\tOpciones disponibles:\n\n\t\t1. Agregar libros.\n\n\t\t2. Buscar y Listar libros.\n\n\t\t3. Buscar libro por titulo, genero y actualizar los campos del Libro.\n\n\t\t4. Listar libros.\n\n\t\t5. Descripcion del programa.\n\n\t\t6. Salir del programa.\n\n\tDesarrolladores:\n\n\t\t- Evelin Carolina\n\n\t\t- Daniel Andres\n\n\t\t- Juan Ralios\n\n\t\t- Kevin Antonio\n\n\t\t- Victoriano Juarez.\n\n\n\n\tProyecto Final del Curso de Algoritmos y Programacion.\n\n\t\t Lic. Marvin\n\n\n\t\tUniversidad del Valle de Guatemala\n\n\n\t\tAltiplano Solola 2024." << endl << endl;
+    pausa();
+}
+```
+
+### `pausa()`
+La función `pausa`, muestra un mensaje de `continuar`, mantiene en pausa el programa y limpia la terminal.
+
+```cpp
+void pausa() {
+    cout << h << "Presiona Enter para continuar...";
+    cin.ignore();
+    cin.get();
+}
+```
+### `menu()`
+
+La función `menu()` recorre el `vector<Libro> Libros`, muestra en pantalla las opciones del menú. Con un `switch` se genera las opciones. En cada opción se llama la función correspondiente. Se cuenta con la opción salir del programa, al seleccionar la 6, el programa se cierra.
+
+```cpp
+void menu(vector<Libro>& libros) {
+    int op;
+    do {
+        cout << endl;
+        cout << h << "====================" << endl;
+        cout << h << "== Biblioteca UVG ==" << endl;
+        cout << h << "====================" << endl;
+        cout << h << " ====== Menu ====== " << endl;
+        cout << h << "====================" << endl;
+        cout << h << "1. Ingresar libros" << endl;
+        cout << h << "2. Buscar y Mostrar informacion" << endl;
+        cout << h << "3. Actualizar informacion" << endl;
+        cout << h << "4. Listar Libros" << endl;
+        cout << h << "5. Descripcion" << endl;
+        cout << h << "6. Salir" << endl << endl;
+
+        cout << h << "Elige una opcion: ";
+        cout << h; cin >> op;
+        cin.ignore(); // Limpiar el buffer de entrada
+        system("cls");
+
+        switch (op) {
+            case 1:
+                ingresarLibros(libros);
+                break;
+            case 2:
+                buscarLibro(libros);
+                break;
+            case 3:
+                actualizarInformacion(libros);
+                break;
+            case 4:
+                cout << h << "Listar Libros: " << endl;
+                mostrar(libros);
+                pausa();
+                break;
+            case 5:
+                descripcion();
+                break;
+            case 6:
+                cout << h << "Saliendo..." << endl;
+                break;
+            default:
+                cout << h << "Opcion incorrecta" << endl;
+                pausa();
+                break;
+        }
+    } while (op != 6);
+}
+```
+
+### Función principal `main()`
+
+En la función principal, declaramos el vector `vector<Libro> libros`, el programa requiere de 2 libros en la Biblioteca. Añadimos, los 2 libros. Llamamos a la función `menu(libros)` pasándole el parámetro `libros`. El programa prácticamente esta listo para ser publicado.
+
+```cpp
+int main() {
+    vector<Libro> libros;
+    libros.push_back({"Eloquent Javascript", "Marijin Haverbeke", "Programacion", 2024, "Disponible"});
+	libros.push_back({"Fundamentos de Programacion usando PSeInt", "Ivan Garcia", "Logica", 2014, "Disponible"});
+    menu(libros);
+    return 0;
+}
+```
