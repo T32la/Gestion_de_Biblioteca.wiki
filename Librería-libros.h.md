@@ -61,6 +61,18 @@ void pausa();
 void menu(vector<Libro>& libros);
 ```
 
+La expresión `const vector<Libro>& libros` es una declaración de un parámetro de una función en C++. Desglose para entender cada parte:
+
+`const`: Esto indica que los objetos en el vector no pueden ser modificados. La función no tiene permitido cambiar los elementos del `vector`.
+
+`vector<Libro>`: Esto declara un vector que almacena objetos de tipo Libro. Un vector es una colección dinámica en C++ que puede cambiar de tamaño automáticamente y proporciona acceso secuencial a sus elementos.
+
+`&`: Esto significa que el vector es pasado por referencia. Pasar por referencia permite que la función acceda directamente al vector original, sin crear una copia del mismo. Esto es más eficiente en términos de memoria y tiempo, especialmente para colecciones grandes.
+
+`libros`: Este es el nombre del parámetro, que será utilizado dentro de la función para referirse al vector de Libro que se le pasa a la función.
+
+En conjunto, `const vector<Libro>& libros` declara un parámetro que es una referencia constante a un vector de objetos Libro. Esto significa que la función que recibe este parámetro puede leer los elementos del vector, pero no puede modificar ni los elementos del vector ni el vector mismo.
+
 ## Librería `libros.h`
 El código es se encuentra en el archivo de librería `libros.h`
 
